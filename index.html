@@ -15,16 +15,14 @@
   <link rel="apple-touch-icon" href="src/assets/img/apple-touch-icon.png">
   <link rel="preload" href="src/assets/fonts/Bungee-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="src/assets/game/ui/logo.webp" as="image">
-  <link rel="stylesheet" href="src/styles/site.css?v=21">
-  <link rel="stylesheet" href="src/styles/home.css?v=21">
-  <script src="src/scripts/site.js?v=21" defer></script>
-  <script src="src/scripts/pogo.js?v=21" defer></script>
-  <script src="src/scripts/lb-api.js?v=21" defer></script>
-  <script src="src/scripts/news-data.js?v=21" defer></script>
-  <script src="src/scripts/hero.js?v=21" defer></script>
-  <script src="src/scripts/pogo-physics.js?v=21" defer></script>
-  <script src="src/scripts/playground.js?v=21" defer></script>
-  <script src="src/scripts/home.js?v=21" defer></script>
+  <link rel="stylesheet" href="src/styles/site.css?v=22">
+  <link rel="stylesheet" href="src/styles/home.css?v=22">
+  <script src="src/scripts/site.js?v=22" defer></script>
+  <script src="src/scripts/pogo.js?v=22" defer></script>
+  <script src="src/scripts/lb-api.js?v=22" defer></script>
+  <script src="src/scripts/news-data.js?v=22" defer></script>
+  <script src="src/scripts/hero.js?v=22" defer></script>
+  <script src="src/scripts/home.js?v=22" defer></script>
 </head>
 
 <body class="home">
@@ -39,7 +37,7 @@
       </a>
       <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
       <nav class="nav" id="nav" aria-label="Main">
-        <a href="#play"><span data-lang="en">Try it</span><span data-lang="de">Ausprobieren</span></a>
+        <a href="#play"><span data-lang="en">How to play</span><span data-lang="de">So geht's</span></a>
         <a href="#worlds"><span data-lang="en">Worlds</span><span data-lang="de">Welten</span></a>
         <a href="#modes"><span data-lang="en">Modes</span><span data-lang="de">Modi</span></a>
         <a href="#hats"><span data-lang="en">Hats</span><span data-lang="de">Hüte</span></a>
@@ -88,7 +86,7 @@
           </a>
           <a class="btn btn--cream" href="#play">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.7L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg>
-            <span data-lang="en">Play in browser</span><span data-lang="de">Im Browser spielen</span>
+            <span data-lang="en">How it plays</span><span data-lang="de">So spielt es sich</span>
           </a>
         </div>
         <p class="hero-consoles chip"><span class="dot"></span>
@@ -122,7 +120,7 @@
       <div class="hero-ground" aria-hidden="true"></div>
     </section>
 
-    <!-- ================= THE ONE BUTTON + PLAYGROUND ================= -->
+    <!-- ================= THE ONE BUTTON ================= -->
     <section class="section play" id="play" aria-labelledby="play-title">
       <div class="wrap play-grid">
         <div class="play-copy reveal">
@@ -131,48 +129,26 @@
             <span data-lang="en">Hold to tilt.<br>Let go to fly.</span>
             <span data-lang="de">Halten zum Kippen.<br>Loslassen zum Fliegen.</span>
           </h2>
-          <ol class="steps">
-            <li><b>1</b>
-              <span data-lang="en">Your pogo bounces on its own. <strong>Hold</strong> to tilt him forward – on touch, hold the left side to tilt back.</span>
-              <span data-lang="de">Dein Pogo springt von allein. <strong>Halte</strong> gedrückt, um ihn nach vorne zu kippen – auf dem Handy kippt die linke Seite zurück.</span>
-            </li>
-            <li><b>2</b>
-              <span data-lang="en">The angle of the stick decides where the next bounce sends you.</span>
-              <span data-lang="de">Der Winkel des Sticks entscheidet, wohin dich der nächste Sprung schleudert.</span>
-            </li>
-            <li><b>3</b>
-              <span data-lang="en">A <strong>short tap right before landing</strong> gives a Perfect Tap boost – chain them for combos.</span>
-              <span data-lang="de">Ein <strong>kurzer Tipp direkt vor der Landung</strong> gibt einen Perfect-Tap-Boost – reih sie zu Combos.</span>
-            </li>
-            <li><b>4</b>
-              <span data-lang="en">Don't land on your head. Seriously.</span>
-              <span data-lang="de">Lande nicht auf dem Kopf. Wirklich nicht.</span>
-            </li>
-          </ol>
-          <p class="play-note">
-            <span data-lang="en">Same bounce strength, gravity and spin speed as the game.</span>
-            <span data-lang="de">Gleiche Sprungkraft, Schwerkraft und Drehgeschwindigkeit wie im Spiel.</span>
-          </p>
         </div>
-
-        <div class="play-device reveal">
-          <div class="device">
-            <canvas id="playground" tabindex="0" aria-label="Playable mini level. Hold the mouse button, a key or your finger to tilt the pogo."></canvas>
-            <div class="pg-hud" aria-live="polite">
-              <span class="pg-time" id="pg-time">0.00</span>
-              <span class="pg-combo" id="pg-combo"></span>
-              <span class="pg-best" id="pg-best"></span>
-            </div>
-            <div class="pg-overlay" id="pg-overlay">
-              <p class="pg-title"><span data-lang="en">First Hop</span><span data-lang="de">Erster Hüpfer</span></p>
-              <p class="pg-sub"><span data-lang="en">Reach the flag. Hold to tilt.</span><span data-lang="de">Erreiche die Flagge. Halten zum Kippen.</span></p>
-              <button class="btn" id="pg-start" type="button"><span data-lang="en">Start</span><span data-lang="de">Los</span></button>
-            </div>
-          </div>
-          <p class="device-caption">
-            <span data-lang="en">Left mouse / space = forward · right mouse / <kbd>←</kbd> = back · <kbd>R</kbd> restarts</span>
-            <span data-lang="de">Linke Maus / Leertaste = vor · rechte Maus / <kbd>←</kbd> = zurück · <kbd>R</kbd> Neustart</span>
-          </p>
+        <div class="play-steps reveal">
+            <ol class="steps">
+              <li><b>1</b>
+                <span data-lang="en">Your pogo bounces on its own. <strong>Hold</strong> to tilt him forward – on touch, hold the left side to tilt back.</span>
+                <span data-lang="de">Dein Pogo springt von allein. <strong>Halte</strong> gedrückt, um ihn nach vorne zu kippen – auf dem Handy kippt die linke Seite zurück.</span>
+              </li>
+              <li><b>2</b>
+                <span data-lang="en">The angle of the stick decides where the next bounce sends you.</span>
+                <span data-lang="de">Der Winkel des Sticks entscheidet, wohin dich der nächste Sprung schleudert.</span>
+              </li>
+              <li><b>3</b>
+                <span data-lang="en">A <strong>short tap right before landing</strong> gives a Perfect Tap boost – chain them for combos.</span>
+                <span data-lang="de">Ein <strong>kurzer Tipp direkt vor der Landung</strong> gibt einen Perfect-Tap-Boost – reih sie zu Combos.</span>
+              </li>
+              <li><b>4</b>
+                <span data-lang="en">Don't land on your head. Seriously.</span>
+                <span data-lang="de">Lande nicht auf dem Kopf. Wirklich nicht.</span>
+              </li>
+            </ol>
         </div>
       </div>
     </section>
