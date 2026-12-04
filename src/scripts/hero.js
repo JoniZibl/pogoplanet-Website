@@ -113,21 +113,17 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
   window.addEventListener("load", resize);
 
-  // state, in pixels
-  const st = { y: 0, vy: 0, angle: 0, spin: 0, phase: "air", t: 0, superJump: false, flips: 0, swapDone: false };
-  const gHop = () => H * 3.2;           // gravity px/s²
-  function launch(big) {
-    const h = big ? H * 0.34 : H * 0.055;
-    st.vy = Math.sqrt(2 * gHop() * h);
+  // state, in pixels. Normal hopping = the main-menu hop (parabola, Pogo.HOP_T per hop).
+  const st = { y: 0, vy: 0, angle: 0, spin: 0, phase: "hop", u: 0, superJump: false, flips: 0, swapDone: false };
+  const gHop = () => H * 3.2;           // gravity px/s² for the big tap jump
+  function launch() {
+    st.vy = Math.sqrt(2 * gHop() * H * 0.34);
     st.phase = "air";
-    st.superJump = big;
+    st.superJump = true;
     st.swapDone = false;
-    if (big) {
-      const airtime = 2 * st.vy / gHop();
-      st.spin = (Math.PI * 2) / (airtime * 0.82);
-    }
+    const airtime = 2 * st.vy / gHop();
+    st.spin = (Math.PI * 2) / (airtime * 0.82);
   }
-  launch(false);
 
   function floatTag(text, x, y) {
     const el = document.createElement("div");
@@ -145,8 +141,8 @@
     const charTop = groundY - st.y - Pogo.HEIGHT * scale;
     const near = Math.abs(x - cx) < Math.max(90, 160 * scale / 0.4 * 0.5) && y > charTop - 60 && y < groundY + 20;
     if (!near) return false;
-    if (st.phase === "air" && st.superJump) return true;
-    launch(true);
+    if (st.phase === "air") return true;
+    launch();
     hint && hint.classList.add("is-gone");
     return true;
   }
@@ -184,48 +180,36 @@
     });
 
     // physics
-    const g = gHop();
-    if (st.phase === "air") {
-      st.vy -= g * dt;
+    if (st.phase === "hop") {
+      st.u += dt / Pogo.HOP_T;
+      if (st.u >= 1) { st.u -= 1; pogo.land(); }
+      st.y = Pogo.hop01(st.u) * Pogo.HOP_H * scale;
+      pogo.tuck += (0 - pogo.tuck) * Math.min(1, dt * 6);
+    } else {
+      st.vy -= gHop() * dt;
       st.y += st.vy * dt;
-      pogo.crouch += (0 - pogo.crouch) * Math.min(1, dt * 7);
-      if (st.superJump) {
-        st.angle += st.spin * dt;
-        pogo.tuck += (1 - pogo.tuck) * Math.min(1, dt * 8);
-        if (!st.swapDone && st.angle > Math.PI) {
-          st.swapDone = true;
-          if (hatQueue.length) {
-            pogo.setHat(hatQueue.shift());
-            if (hatQueue.length) Pogo.preloadHat(hatQueue[0]);
-          }
-          stickIdx = (stickIdx + 1) % sticks.length;
-          pogo.setStick(sticks[stickIdx]);
+      st.angle += st.spin * dt;
+      pogo.tuck += (1 - pogo.tuck) * Math.min(1, dt * 8);
+      if (!st.swapDone && st.angle > Math.PI) {
+        st.swapDone = true;
+        if (hatQueue.length) {
+          pogo.setHat(hatQueue.shift());
+          if (hatQueue.length) Pogo.preloadHat(hatQueue[0]);
         }
-        if (st.angle >= Math.PI * 2) {
-          st.angle = 0;
-          st.spin = 0;
-          st.flips++;
-          floatTag(PP.t("+1 LOOP!", "+1 LOOPING!"), cx, groundY - st.y - Pogo.HEIGHT * scale - 20);
-        }
-      } else {
-        pogo.tuck += (0 - pogo.tuck) * Math.min(1, dt * 6);
+        stickIdx = (stickIdx + 1) % sticks.length;
+        pogo.setStick(sticks[stickIdx]);
+      }
+      if (st.angle >= Math.PI * 2) {
+        st.angle = 0;
+        st.spin = 0;
+        st.flips++;
+        floatTag(PP.t("+1 LOOP!", "+1 LOOPING!"), cx, groundY - st.y - Pogo.HEIGHT * scale - 20);
       }
       if (st.y <= 0 && st.vy < 0) {
-        st.y = 0;
-        st.phase = "land";
-        st.t = 0;
-        if (st.angle !== 0) st.angle = 0;
-        st.wasSuper = st.superJump;
-        st.superJump = false;
+        pogo.land(Math.min(22, 5.94 * Math.sqrt(H * 0.34 / Math.max(1, Pogo.HOP_H * scale))));
+        st.y = 0; st.angle = 0; st.phase = "hop"; st.u = 0; st.superJump = false;
       }
-    } else {
-      st.t += dt;
-      const down = st.wasSuper ? 0.16 : 0.1;
-      pogo.crouch = Math.min(1, st.t / down) * (st.wasSuper ? 1 : 0.75);
-      pogo.tuck += (0 - pogo.tuck) * Math.min(1, dt * 10);
-      if (st.t >= down + 0.04) launch(false);
     }
-    pogo.nod = pogo.crouch * 0.18;
 
     // draw
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

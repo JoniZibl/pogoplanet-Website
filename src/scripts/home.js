@@ -168,13 +168,13 @@
         ctx.fillStyle = "#2a1215";
         ctx.fillRect(w * 0.06, h * 0.84, w * 0.88, h * 0.2);
         ctx.fillRect(0, h * 0.62, w * 0.07, h * 0.4); ctx.fillRect(w * 0.93, h * 0.62, w * 0.07, h * 0.4);
-        const s = h * 0.48 / Pogo.HEIGHT;
+        const s = h * 0.4 / Pogo.HEIGHT;
         pogos.forEach((o, i) => {
           const tt = t / 1000 * 1.7 + o.ph;
-          const hop = Math.abs(Math.sin(tt));
-          o.p.crouch = Math.max(0, 1 - hop * 4);
+          const u = (t / 1000 / Pogo.HOP_T + o.ph * 0.37) % 1, hop = Pogo.hop01(u);
+          o.p.hop(u);
           const ang = o.a + Math.sin(tt * 0.7) * 0.25 * (i % 2 ? 1 : -1);
-          const x = w * o.x + Math.sin(tt * 0.5) * 8, y = h * 0.84 - hop * h * 0.16;
+          const x = w * o.x + Math.sin(tt * 0.5) * 8, y = h * 0.84 - hop * Pogo.HOP_H * s;
           o.p.draw(ctx, x, y, ang, s, i % 2 === 1);
           ctx.fillStyle = o.col;
           const my = y - Pogo.HEIGHT * s - 10;
@@ -208,9 +208,9 @@
         ctx.fillStyle = "#fff"; ctx.strokeStyle = "#102131"; ctx.lineWidth = 2;
         const cx = bx + w * 0.12, cy = by + h * 0.08;
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + 20); ctx.lineTo(cx + 5, cy + 15); ctx.lineTo(cx + 13, cy + 15); ctx.closePath(); ctx.fill(); ctx.stroke();
-        const hop = Math.abs(Math.sin(t / 420));
-        pogo.crouch = Math.max(0, 1 - hop * 4);
-        pogo.draw(ctx, w * 0.25, h * 0.78 - hop * h * 0.15, 0.12, h * 0.42 / Pogo.HEIGHT, false);
+        const u = (t / 1000 / Pogo.HOP_T) % 1, es = h * 0.42 / Pogo.HEIGHT;
+        pogo.hop(u);
+        pogo.draw(ctx, w * 0.25, h * 0.78 - Pogo.hop01(u) * Pogo.HOP_H * es, 0, es, false);
       });
     }
   }
@@ -285,9 +285,9 @@
           const a = node(i0), b = node(i0 + 1);
           x = a[0] + (b[0] - a[0]) * u; y = a[1] + (b[1] - a[1]) * u - hop01(u) * h * 0.2;
           if (i0 === 2) ang = u * Math.PI * 2;                      // one loop per run
-          pogo.crouch = Math.max(0, 1 - u * 8, (u - 0.88) * 8);
+          pogo.hop(u);
         } else {
-          const a = node(N - 1); x = a[0]; y = a[1] - hop01((k * 1.6) % 1) * h * 0.08; pogo.crouch = 0;
+          const a = node(N - 1); x = a[0]; y = a[1] - hop01((k * 1.6) % 1) * h * 0.08; pogo.hop((k * 1.6) % 1);
         }
         const s = h * 0.34 / Pogo.HEIGHT;
         pogo.draw(ctx, x, y - h * 0.04, ang, s, false);
@@ -340,7 +340,7 @@
         const order = [...pos].sort((a, b) => b.x - a.x);
         pos.sort((a, b) => a.r.lane - b.r.lane).forEach((o) => {
           const r = o.r, u = (sec * r.sp * 1.25 + r.ph) % 1;
-          r.p.crouch = Math.max(0, 1 - u * 8, (u - 0.9) * 10);
+          r.p.hop(u);
           const y = gy - hop01(u) * h * 0.16;
           r.p.draw(ctx, o.x, y, -0.32 + Math.sin(u * Math.PI) * 0.08, s, false);
           const place = order.indexOf(o) + 1;
@@ -380,7 +380,7 @@
         const s = h * 0.34 / Pogo.HEIGHT, tags = [];
         friends.forEach((f) => {
           const u = (sec * 1.15 + f.ph) % 1, a = f.a + Math.sin(sec * 0.25 + f.ph * 4) * 0.08;
-          f.p.crouch = Math.max(0, 1 - u * 8, (u - 0.9) * 10);
+          f.p.hop(u);
           const r = R * 0.97 + hop01(u) * h * 0.09;
           const x = cx + Math.sin(a) * r, y = cy - Math.cos(a) * r;
           f.p.draw(ctx, x, y, a, s, false);
@@ -431,7 +431,7 @@
         ctx.fillStyle = "#2b2f4c"; ctx.fillRect(0, gy, w, 4);
         // the runner
         const HOPT = 0.62, n = Math.floor(sec / HOPT), u = (sec / HOPT) % 1;
-        pogo.crouch = Math.max(0, 1 - u * 8, (u - 0.9) * 10);
+        pogo.hop(u);
         const x = w * 0.28, y = gy - hop01(u) * h * 0.28;
         const ang = n % 4 === 3 ? -u * Math.PI * 2 : -0.12;
         pogo.draw(ctx, x, y, ang, h * 0.44 / Pogo.HEIGHT, false);

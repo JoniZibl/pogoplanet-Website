@@ -4,7 +4,7 @@
 .lb-page { background: #e9dfc8; }
 .lb-hero { padding-bottom: 150px; }
 .lb-hero .eyebrow { color: var(--leaf-dark); }
-.lb-hero-pogos { position: absolute; right: 0; bottom: 0; width: min(560px, 46vw); height: 300px; z-index: -1; pointer-events: none; }
+.lb-hero-pogos { position: absolute; right: 0; bottom: 0; width: min(560px, 46vw); height: 440px; z-index: -1; pointer-events: none; }
 .lb-search { display: flex; gap: 10px; max-width: 560px; }
 .lb-search.big { margin-top: 30px; }
 .lb-search input {

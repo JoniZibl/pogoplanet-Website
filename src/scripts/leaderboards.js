@@ -142,10 +142,10 @@
         const row = podiumTop[idx];
         if (!row) return;
         const p = podiumPogos[idx];
-        const hop = Math.abs(Math.sin(t / 1000 * (idx === 0 ? 2.6 : 2) + idx));
-        p.crouch = Math.max(0, 1 - hop * 4);
+        const u = (t / 1000 / Pogo.HOP_T + idx * 0.31) % 1, hop = Pogo.hop01(u);
+        p.hop(u);
         const s = (idx === 0 ? 0.33 : 0.28) * h / 250;
-        const maxHop = idx === 0 ? 26 : 14;
+        const maxHop = Pogo.HOP_H * s * (idx === 0 ? 0.5 : 0.35);
         p.draw(ctx, cx, top - hop * maxHop, 0, s, false);
         ctx.fillStyle = "#102131";
         let name = row.name;
@@ -198,10 +198,9 @@
       ctx.clearRect(0, 0, r.width, r.height);
       ctx.fillStyle = "#1a2622"; ctx.fillRect(0, r.height - 26, r.width, 26);
       ctx.fillStyle = "#2c4537"; ctx.fillRect(0, r.height - 26, r.width, 4);
-      const hop = Math.abs(Math.sin(t / 380));
-      pfPogo.crouch = Math.max(0, 1 - hop * 4);
-      pfPogo.nod = pfPogo.crouch * 0.2;
-      pfPogo.draw(ctx, r.width / 2 + 10, r.height - 26 - hop * 36, 0, (r.height - 70) / Pogo.HEIGHT, false);
+      const u = (t / 1000 / Pogo.HOP_T) % 1, ps = (r.height - 70) / Pogo.HEIGHT;
+      pfPogo.hop(u);
+      pfPogo.draw(ctx, r.width / 2 + 10, r.height - 26 - Pogo.hop01(u) * Math.min(Pogo.HOP_H * ps, 60), 0, ps, false);
     }
     requestAnimationFrame(frame);
   })();
@@ -297,10 +296,14 @@
       if (c.width !== Math.round(r.width * d)) { c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); }
       ctx.setTransform(d, 0, 0, d, 0, 0);
       ctx.clearRect(0, 0, r.width, r.height);
+      // stand on the top edge of the board panel that overlaps the hero
+      const board = document.getElementById("board");
+      const ground = board ? Math.min(r.height - 4, board.getBoundingClientRect().top - r.top + 2) : r.height - 4;
       ps.forEach((p, i) => {
-        const hop = Math.abs(Math.sin(t / 1000 * (1.7 + i * 0.25) + i * 1.7));
-        p.crouch = Math.max(0, 1 - hop * 4);
-        p.draw(ctx, r.width * (0.22 + i * 0.28), r.height - 4 - hop * 60, (i - 1) * 0.15, (r.height * (0.55 - i * 0.06)) / Pogo.HEIGHT, i === 2);
+        const u = (t / 1000 / Pogo.HOP_T + i * 0.37) % 1, hop = Pogo.hop01(u);
+        const s = Math.max(20, ground - 20) / (Pogo.HEIGHT + Pogo.HOP_H) * (1 - i * 0.1);
+        p.hop(u);
+        p.draw(ctx, r.width * (0.22 + i * 0.28), ground - hop * Pogo.HOP_H * s, 0, s, i === 2);
       });
     }
     requestAnimationFrame(frame);
