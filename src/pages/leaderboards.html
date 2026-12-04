@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>POGO PLANET – Leaderboards</title>
+  <meta name="description" content="Live POGO PLANET leaderboards for all 53 levels and endless runs. Search any player and see their best times, ranks and hat.">
+  <meta name="theme-color" content="#102131">
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Bungee-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../styles/site.css?v=21">
+  <link rel="stylesheet" href="../styles/leaderboards.css?v=21">
+  <script src="../scripts/site.js?v=21" defer></script>
+  <script src="../scripts/pogo.js?v=21" defer></script>
+  <script src="../scripts/lb-api.js?v=21" defer></script>
+  <script src="../scripts/leaderboards.js?v=21" defer></script>
+</head>
+<body class="lb-page">
+  <span hidden data-title-en="POGO PLANET – Leaderboards" data-title-de="POGO PLANET – Ranglisten"></span>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../index.html" aria-label="POGO PLANET home">
+        <img src="../assets/img/logo-pp.png" alt="" width="40" height="40">
+        <span>POGO PLANET</span>
+      </a>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="../../index.html#play"><span data-lang="en">Try it</span><span data-lang="de">Ausprobieren</span></a>
+        <a href="../../index.html#worlds"><span data-lang="en">Worlds</span><span data-lang="de">Welten</span></a>
+        <a href="../../index.html#modes"><span data-lang="en">Modes</span><span data-lang="de">Modi</span></a>
+        <a href="leaderboards.html" aria-current="page"><span data-lang="en">Leaderboards</span><span data-lang="de">Ranglisten</span></a>
+        <a href="news.html">News</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero lb-hero">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="wrap">
+        <span class="eyebrow"><span data-lang="en">Live from the game</span><span data-lang="de">Live aus dem Spiel</span></span>
+        <h1><span data-lang="en">Leaderboards</span><span data-lang="de">Ranglisten</span></h1>
+        <p class="lead"><span data-lang="en">53 levels, three endless runs, one planet. Find yourself – or the pogo who keeps beating you.</span>
+          <span data-lang="de">53 Level, drei Endlos-Läufe, ein Planet. Finde dich selbst – oder den Pogo, der dich immer schlägt.</span></p>
+        <form class="lb-search big" id="search-form" role="search">
+          <label class="sr-only" for="q">Player name</label>
+          <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="24" data-en="Search a player…" data-de="Spieler suchen…" placeholder="Search a player…">
+          <button class="btn btn--red" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 0 1 6 12l4.3 4.3a1 1 0 0 1-1.4 1.4L15 16.5A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+            <span data-lang="en">Search</span><span data-lang="de">Suchen</span>
+          </button>
+        </form>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+      </div>
+      <canvas class="lb-hero-pogos" id="hero-pogos" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="lb-main">
+      <div class="wrap lb-layout">
+        <aside class="lb-side">
+          <div class="tabs" role="tablist" id="world-tabs"></div>
+          <ol class="level-list" id="level-list"></ol>
+        </aside>
+        <div class="board-panel paper" id="board">
+          <div class="board-head">
+            <img id="board-img" alt="">
+            <div class="board-title">
+              <small id="board-sub"></small>
+              <h2 id="board-name">…</h2>
+              <span class="board-count" id="board-count"></span>
+            </div>
+          </div>
+          <canvas class="podium" id="podium" aria-hidden="true"></canvas>
+          <ol class="rows" id="rows"></ol>
+          <button class="btn btn--ink btn--sm more" id="more" type="button" hidden><span data-lang="en">Show more</span><span data-lang="de">Mehr anzeigen</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- profile panel -->
+  <dialog class="profile" id="profile" aria-labelledby="pf-name">
+    <div class="pf-card board">
+      <button class="pf-close btn btn--red btn--sm" type="button" id="pf-close" aria-label="Close">✕</button>
+      <div class="pf-top">
+        <div class="pf-stage"><canvas id="pf-canvas"></canvas></div>
+        <div class="pf-id">
+          <small id="pf-tag"></small>
+          <h2 id="pf-name">…</h2>
+          <div class="pf-badges" id="pf-badges"></div>
+        </div>
+      </div>
+      <div class="pf-stats" id="pf-stats"></div>
+      <div class="pf-runs" id="pf-runs"></div>
+      <p class="pf-note" id="pf-note"></p>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="fine" style="margin-top:0">
+        <span>© <span data-year></span> POGO PLANET · Jonathan Zibler</span>
+        <span>
+          <a href="legal.html#imprint"><span data-lang="en">Legal notice</span><span data-lang="de">Impressum</span></a> ·
+          <a href="legal.html#privacy"><span data-lang="en">Privacy</span><span data-lang="de">Datenschutz</span></a> ·
+          <a href="delete-account.html"><span data-lang="en">Delete account</span><span data-lang="de">Konto löschen</span></a>
+        </span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

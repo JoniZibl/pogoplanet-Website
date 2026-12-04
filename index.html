@@ -1,361 +1,435 @@
 <!DOCTYPE html>
-<html lang="de" class="no-js">
-
+<html lang="en" class="no-js">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>POGO PLANET</title>
-    <meta name="description"
-        content="POGO PLANET – Promo-Onepager mit Hero, App-Section, Konsolen-Karten, Features, Countdown und Tabs." />
-    <meta name="theme-color" content="#BE3144" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="src/assets/img/favicon.svg" type="image/svg+xml">
-
-    <!-- Fonts -->
-    <link rel="preload" href="src/assets/fonts/Bungee-Regular.ttf" as="font" type="font/ttf" crossorigin>
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="src/styles/main.css">
-    <link rel="stylesheet" href="src/styles/components/header.css">
-    <link rel="stylesheet" href="src/styles/components/buttons.css">
-    <link rel="stylesheet" href="src/styles/components/cards.css">
-    <link rel="stylesheet" href="src/styles/components/minigame.css">
-    <link rel="stylesheet" href="src/styles/components/footer.css">
-    <link rel="stylesheet" href="src/styles/pages/home.css">
-
-    <!-- Scripts -->
-    <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
-
-    <script src="src/scripts/main.js" defer></script>
-    <script src="src/scripts/home.js" defer></script>
-    <script src="src/scripts/minigame.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>POGO PLANET – One button. Endless flips.</title>
+  <meta name="description" content="POGO PLANET is a one-button pogo platformer: hold to tilt, let go to fly. Four worlds, races against AI, 4-player fights, a map editor, 190 hats and live leaderboards.">
+  <meta name="theme-color" content="#102131">
+  <meta property="og:title" content="POGO PLANET">
+  <meta property="og:description" content="One button. Endless flips. Four worlds, races, 4-player fights, a map editor and 190 hats.">
+  <meta property="og:image" content="https://jonizibl.github.io/pogoplanet-Website/src/assets/game/shots/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="src/assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="src/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="src/assets/fonts/Bungee-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="src/assets/game/ui/logo.webp" as="image">
+  <link rel="stylesheet" href="src/styles/site.css?v=21">
+  <link rel="stylesheet" href="src/styles/home.css?v=21">
+  <script src="src/scripts/site.js?v=21" defer></script>
+  <script src="src/scripts/pogo.js?v=21" defer></script>
+  <script src="src/scripts/lb-api.js?v=21" defer></script>
+  <script src="src/scripts/news-data.js?v=21" defer></script>
+  <script src="src/scripts/hero.js?v=21" defer></script>
+  <script src="src/scripts/pogo-physics.js?v=21" defer></script>
+  <script src="src/scripts/playground.js?v=21" defer></script>
+  <script src="src/scripts/home.js?v=21" defer></script>
 </head>
 
-<body>
-    <a class="sr-only" href="#main">Zum Inhalt springen</a>
+<body class="home">
+  <a class="sr-only" href="#main">Skip to content</a>
 
-    <header class="hero">
-        <div class="sun" aria-hidden="true"></div>
-        <canvas id="hero-particles"></canvas>
-
-        <div class="container topbar" role="navigation" aria-label="Hauptnavigation">
-            <a class="brand" href="index.html">
-                <span class="brand-mark" aria-hidden="true">
-                    <img src="src/assets/img/logo-pp.png" alt="">
-                </span>
-                <span>POGO PLANET</span>
-            </a>
-            <button id="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
-            <nav id="main-nav">
-                <a class="btn btn--ghost" href="src/pages/news.html">News</a>
-                <a class="btn btn--primary"
-                    href="https://play.google.com/store/apps/details?id=com.jonathanzibler.pogoplanet" target="_blank"
-                    rel="noopener">Download</a>
-            </nav>
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="POGO PLANET home">
+        <img src="src/assets/img/logo-pp.png" alt="" width="40" height="40">
+        <span>POGO PLANET</span>
+      </a>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#play"><span data-lang="en">Try it</span><span data-lang="de">Ausprobieren</span></a>
+        <a href="#worlds"><span data-lang="en">Worlds</span><span data-lang="de">Welten</span></a>
+        <a href="#modes"><span data-lang="en">Modes</span><span data-lang="de">Modi</span></a>
+        <a href="#hats"><span data-lang="en">Hats</span><span data-lang="de">Hüte</span></a>
+        <a href="src/pages/leaderboards.html"><span data-lang="en">Leaderboards</span><span data-lang="de">Ranglisten</span></a>
+        <a href="src/pages/news.html">News</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
         </div>
-
-        <div class="container hero-title" aria-labelledby="title">
-            <h1 id="title" class="h1"><strong>POGO </strong><small>PLANET</small></h1>
-            <div class="hero-spacer" aria-hidden="true"></div>
-        </div>
-
-        <div class="planet" aria-hidden="true">
-            <img class="planet-img" alt="" src="src/assets/img/Weltkugel.png" fetchpriority="high" loading="eager"
-                decoding="async" />
-            <div class="jumper-wrapper">
-                <img class="jumper-img" alt="" src="src/assets/img/PogoMann.png" loading="eager" decoding="async" />
-            </div>
-        </div>
-
-        <div class="container" style="text-align:center">
-            <div class="hero-cta">
-                <button id="pogo-mode-trigger" class="btn-play-composite">
-                    <span class="btn-play-label">PLAY</span>
-                    <div class="btn-play-inner">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M7 6.44v11.12c0 1.57 1.72 2.53 3.06 1.72l9.16-5.56c1.29-.78 1.29-2.65 0-3.44L10.06 4.72C8.72 3.91 7 4.87 7 6.44z" />
-                        </svg>
-                    </div>
-                </button>
-            </div>
-        </div>
-
-        <!-- Triangle Decoration -->
-        <div class="hero-trees" aria-hidden="true">
-            <div class="tree t-1"></div>
-            <div class="tree t-2"></div>
-            <div class="tree t-3"></div>
-            <div class="tree t-4"></div>
-            <div class="tree t-5"></div>
-        </div>
-
-        <!-- Pogo Mode Collidable Ground -->
-        <div class="header-ground"></div>
-    </header>
-
-    <main id="main">
-
-        <!-- ===== TRY THE APP ===== -->
-        <section id="app" class="section is-light" aria-labelledby="app-title">
-            <div class="container center">
-                <h2 id="app-title" class="h2">Teste die App</h2>
-                <p class="lead">Spring dich durch verrückte Welten – präzise Physik, knackige Level, stylische Hats.</p>
-
-                <div class="device">
-                    <div class="screen has-video">
-                        <div class="video-wrapper media-player" data-state="paused" tabindex="0">
-
-                            <!-- ✅ Autoplay beim Laden (stumm) -->
-                            <video id="demoVideo" preload="metadata" playsinline webkit-playsinline muted autoplay loop>
-                                <source src="src/assets/video/demo.mp4" type="video/mp4">
-                                Dein Browser unterstützt das Video-Tag nicht.
-                            </video>
-
-                            <div class="media-controls" aria-label="Videosteuerung" role="group">
-                                <!-- Play / Pause -->
-                                <button class="media-btn" id="mediaPlay" aria-label="Abspielen">▶</button>
-
-                                <!-- Zeit-Anzeige -->
-                                <div class="media-time" aria-hidden="false">
-                                    <span id="mediaCurrent">0:00</span>
-                                    <span class="media-time-sep">/</span>
-                                    <span id="mediaDuration">0:00</span>
-                                </div>
-
-                                <!-- Timeline -->
-                                <input type="range" class="media-seek" id="mediaSeek" min="0" max="100" value="0"
-                                    aria-label="Position im Video">
-
-                                <!-- Mute -->
-                                <button class="media-btn" id="mediaMute"
-                                    aria-label="Stummschaltung aufheben">🔇</button>
-
-                                <!-- Volume -->
-                                <input type="range" class="media-volume" id="mediaVolume" min="0" max="100" value="0"
-                                    aria-label="Lautstärke">
-
-                                <!-- Fullscreen -->
-                                <button class="media-btn" id="mediaFullscreen"
-                                    aria-label="Vollbild umschalten">⛶</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="hero-cta" style="margin-top:1.2rem">
-                    <a class="btn btn--secondary" href="#" rel="noopener">App&nbsp;Store</a>
-                    <a class="btn btn--secondary" href="#" rel="noopener">Google&nbsp;Play</a>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- ===== HAVE FUN + SLIDER ===== -->
-        <section class="section is-light" aria-labelledby="fun-title">
-            <div class="container center">
-                <h2 id="fun-title" class="h2">Entdecke die Welten von POGO PLANET</h2>
-                <p class="lead">
-                    Springe, rotiere, katapultiere, stoße, beschleunige, kippe, drehe, booste, schwebe, stürze –
-                    <strong>aber lande niemals auf dem Kopf.</strong>
-                </p>
-
-                <div class="gallery js-flickity" data-flickity='{
-               "wrapAround": true,
-               "imagesLoaded": true,
-               "pageDots": true,
-               "prevNextButtons": true
-             }'>
-
-                    <div class="gallery-cell"><img src="src/assets/img/Websiteimg1.png"
-                            alt="POGO PLANET – Gameplay Szene 1"></div>
-                    <div class="gallery-cell"><img src="src/assets/img/Websiteimg2.png"
-                            alt="POGO PLANET – Gameplay Szene 2"></div>
-                    <div class="gallery-cell"><img src="src/assets/img/Websiteimg3.png"
-                            alt="POGO PLANET – Gameplay Szene 3"></div>
-                    <div class="gallery-cell"><img src="src/assets/img/Websiteimg4.png"
-                            alt="POGO PLANET – Gameplay Szene 4"></div>
-                    <div class="gallery-cell"><img src="src/assets/img/Websiteimg5.png"
-                            alt="POGO PLANET – Gameplay Szene 5"></div>
-                    <div class="gallery-cell"><img src="src/assets/img/Websiteimg6.png"
-                            alt="POGO PLANET – Gameplay Szene 5"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== CONSOLES ===== -->
-        <section class="section consoles-section" aria-labelledby="console-title">
-            <div class="container center">
-                <h2 id="console-title" class="h2">Kommt bald auf Konsolen ↓</h2>
-
-
-                <div class="cards">
-                    <article class="card">
-                        <span class="tag ps">PlayStation 4/5</span>
-                        <h3>Duales Feedback</h3>
-                        <small>Adaptive Trigger &amp; feines Rumble für perfekte Sprung-Timings.</small>
-                        <img src="src/assets/img/ps.png" alt="PlayStation Controller" class="card-img" loading="lazy"
-                            decoding="async">
-                    </article>
-
-                    <article class="card">
-                        <span class="tag xbox">Xbox One / Series</span>
-                        <h3>Smart Delivery</h3>
-                        <small>Optimiert für 120 FPS und superfeines Input-Latency-Tuning.</small>
-                        <img src="src/assets/img/xbox.png" alt="Xbox Controller" class="card-img" loading="lazy"
-                            decoding="async">
-                    </article>
-
-                    <article class="card">
-                        <span class="tag switch">Switch 1+2</span>
-                        <h3>On-the-Go</h3>
-                        <small>Handheld-Spaß mit präzisem Gyro-Aiming und lokaler Koop-Action.</small>
-                        <img src="src/assets/img/switch.png" alt="Nintendo Switch" class="card-img" loading="lazy"
-                            decoding="async">
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== NEW CONSOLE FEATURES ===== -->
-        <section id="features" class="features" aria-labelledby="features-title">
-            <div class="head">
-                <div class="container">
-                    <div class="grid">
-                        <div>
-                            <h2 id="features-title" class="h2">New Console<br>Features</h2>
-                        </div>
-                        <div>
-                            <p style="opacity:.92">
-                                Die Konsolen-Edition von <strong>POGO PLANET</strong> bringt zahlreiche neue Features –
-                                für noch mehr Flow, Chaos, Kreativität und Koop-Spaß.
-                            </p>
-                            <div class="chips" role="list">
-                                <span class="chip" role="listitem"><span class="dot"></span> 4 Player Coop</span>
-                                <span class="chip" role="listitem"><span class="dot"></span> New Fight Mode</span>
-                                <span class="chip" role="listitem"><span class="dot"></span> 200 Hats</span>
-                                <span class="chip" role="listitem"><span class="dot"></span> New Soundtracks</span>
-                                <span class="chip" role="listitem"><span class="dot"></span> Emotes</span>
-                                <span class="chip" role="listitem"><span class="dot"></span> Editor Mode</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="band band--red">
-                <div class="container inner">
-                    <div class="shot reveal blur-scroll parallax">
-                        <img src="src/assets/img/featuresimg1.png" alt="Gameplay Screenshot – Coop"
-                            style="width:100%; height:100%; object-fit:cover; border-radius:inherit;" loading="lazy"
-                            decoding="async">
-                    </div>
-                    <div class="feature-copy reveal blur-scroll">
-                        <h3>4 Player Coop</h3>
-                        <p> Spielt zu viert lokal auf der Couch. Gemeinsam durch die Levels, perfekt für Chaos und
-                            Team-Momente.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="band band--blue">
-                <div class="container inner">
-                    <div class="feature-copy reveal blur-scroll">
-                        <h3>Neuer Fight Mode</h3>
-                        <p>Bis zu vier Spieler gegeneinander. Kurze Runden, direkte Action – wer zuletzt steht, gewinnt.
-                        </p>
-                    </div>
-                    <div class="shot reveal blur-scroll parallax">
-                        <img src="src/assets/img/featuresimg2.png" alt="Gameplay Screenshot – Fight Mode"
-                            style="width:100%; height:100%; object-fit:cover; border-radius:inherit;" loading="lazy"
-                            decoding="async">
-                    </div>
-                </div>
-            </div>
-
-            <div class="band band--sand">
-                <div class="container inner">
-                    <div class="shot reveal blur-scroll parallax">
-                        <img src="src/assets/img/featuresimg3.png" alt="Gameplay Screenshot – Hats"
-                            style="width:100%; height:100%; object-fit:cover; border-radius:inherit;" loading="lazy"
-                            decoding="async">
-                    </div>
-                    <div class="feature-copy reveal blur-scroll">
-                        <h3>200 neue Hats</h3>
-                        <p>200 neue Hüte zum Freischalten. Mehr Auswahl, mehr Styles, mehr Gründe weiterzuspielen.</p>
-                        <div class="hats-strip" aria-hidden="true"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="band band--yel">
-                <div class="container inner">
-                    <div class="feature-copy reveal blur-scroll">
-                        <h3>Editor Mode</h3>
-                        <p>Baue eigene Maps direkt im Spiel. Erstellen, testen, teilen – und schauen, wer sie schafft.
-                        </p>
-                    </div>
-                    <div class="shot reveal blur-scroll parallax">
-                        <img src="src/assets/img/featuresimg4.png" alt="Gameplay Screenshot – Fight Mode"
-                            style="width:100%; height:100%; object-fit:cover; border-radius:inherit;" loading="lazy"
-                            decoding="async">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== COUNTDOWN ===== -->
-        <section class="belt" aria-labelledby="countdown-title">
-            <div class="container center">
-                <h2 id="countdown-title" class="h2" style="color:#fff">Release Countdown</h2>
-
-                <div class="countdown" role="timer" aria-live="polite">
-                    <div class="tick">
-                        <strong id="d">00</strong><span>Tage</span>
-                    </div>
-                    <div class="tick">
-                        <strong id="h">00</strong><span>Std</span>
-                    </div>
-                    <div class="tick">
-                        <strong id="m">00</strong><span>Min</span>
-                    </div>
-                    <div class="tick">
-                        <strong id="s">00</strong><span>Sek</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="section footer">
-        <div class="container">
-            <small>© <span id="year"></span> POGO PLANET – Jonathan Zibler</small>
-            <div style="margin-top:.5rem; font-size:.85rem">
-                <a href="src/pages/legal.html">Impressum &amp; Datenschutz</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ===== GLOBAL POGO MODE ===== -->
-    <div id="global-pogo-container" style="display: none;">
-        <canvas id="global-pogo-canvas"></canvas>
-        <div id="global-pogo-hud">
-            <div class="hud-content">
-                <span class="hud-badge">GLOBAL POGO MODE ACTIVE</span>
-                <span class="hud-score">Distance: <strong id="global-bounces">0</strong> m</span>
-                <button id="exit-pogo-mode" class="btn btn--secondary btn--small">Exit (ESC)</button>
-            </div>
-        </div>
+      </nav>
     </div>
+  </header>
 
+  <main id="main">
 
-    <script src="src/scripts/global-pogo.js" defer></script>
+    <!-- ================= HERO: the main menu, alive ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-sky" aria-hidden="true">
+        <div class="hero-sun"></div>
+        <img class="hero-cloud c1" src="src/assets/game/ui/cloud.webp" alt="">
+        <img class="hero-cloud c2" src="src/assets/game/ui/cloud.webp" alt="">
+        <img class="hero-cloud c3" src="src/assets/game/ui/cloud.webp" alt="">
+      </div>
+      <div class="hero-layers" aria-hidden="true">
+        <div class="layer far" data-depth="0.12"></div>
+        <div class="layer mid" data-depth="0.25"></div>
+        <div class="layer near" data-depth="0.4"></div>
+      </div>
+
+      <div class="hero-copy wrap">
+        <h1 id="hero-title" class="hero-logo">
+          <img src="src/assets/game/ui/logo.webp" alt="POGO PLANET" width="639" height="295">
+        </h1>
+        <p class="hero-tag">
+          <span data-lang="en">One button. Endless flips.</span>
+          <span data-lang="de">Ein Knopf. Endlose Flips.</span>
+        </p>
+        <div class="hero-cta">
+          <a class="btn store-badge" href="https://play.google.com/store/apps/details?id=com.jonathanzibler.pogoplanet" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Zm11.4 11.4 2.6 2.6-11.7 6.7 9.1-9.3Zm0-2.4L5.9 1.5l11.7 6.7-2.6 2.6Zm3.8-1.9 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.8-2.8 2.8-2.9Z"/></svg>
+            <span><small data-lang="en">Get it on</small><small data-lang="de">Jetzt bei</small>Google Play</span>
+          </a>
+          <a class="btn store-badge btn--appstore" href="https://apps.apple.com/app/pogo-planet/id6802102417" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></svg>
+            <span><small data-lang="en">Download on the</small><small data-lang="de">Laden im</small>App Store</span>
+          </a>
+          <a class="btn btn--cream" href="#play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.7L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg>
+            <span data-lang="en">Play in browser</span><span data-lang="de">Im Browser spielen</span>
+          </a>
+        </div>
+        <p class="hero-consoles chip"><span class="dot"></span>
+          <span data-lang="en">Coming soon to consoles</span><span data-lang="de">Bald auch auf Konsolen</span>
+        </p>
+      </div>
+
+      <!-- the menu kiosks, linking into the page like they link into the game -->
+      <a class="kiosk kiosk--left kiosk-shop" href="#hats" aria-label="Shop">
+        <img src="src/assets/game/ui/shop.webp" alt="" width="362" height="542">
+        <span class="ks-item i1"><img src="src/assets/game/hats/170.webp" alt=""></span>
+        <span class="ks-item i2"><img src="src/assets/game/sticks/c20.webp" alt=""></span>
+        <span class="ks-item i3"><img src="src/assets/game/hats/176.webp" alt=""></span>
+        <span class="ks-tag t1"><span data-lang="en">OWNED</span><span data-lang="de">BESITZT</span></span>
+        <span class="ks-tag t2"><i></i>280</span>
+        <span class="ks-tag t3"><i></i>150</span>
+        <img class="ks-go" src="src/assets/game/ui/go.webp" alt="">
+      </a>
+      <a class="kiosk kiosk--right" href="src/pages/leaderboards.html" aria-label="Challenges &amp; leaderboards">
+        <img src="src/assets/game/ui/challenges.webp" alt="" width="446" height="481">
+      </a>
+
+      <div class="hero-planet" aria-hidden="true">
+        <img class="planet-disc" src="src/assets/game/worlds/planet1.webp" alt="">
+      </div>
+      <canvas class="hero-stage" id="hero-stage" aria-label="The pogo player hopping on the planet. Tap him!"></canvas>
+      <div class="hero-hint" aria-hidden="true">
+        <span data-lang="en">tap him</span><span data-lang="de">tipp ihn an</span>
+        <svg viewBox="0 0 40 40"><path d="M6 6c10 2 20 10 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M22 28l8 4 2-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="hero-ground" aria-hidden="true"></div>
+    </section>
+
+    <!-- ================= THE ONE BUTTON + PLAYGROUND ================= -->
+    <section class="section play" id="play" aria-labelledby="play-title">
+      <div class="wrap play-grid">
+        <div class="play-copy reveal">
+          <span class="eyebrow"><span data-lang="en">How it plays</span><span data-lang="de">So spielt es sich</span></span>
+          <h2 id="play-title">
+            <span data-lang="en">Hold to tilt.<br>Let go to fly.</span>
+            <span data-lang="de">Halten zum Kippen.<br>Loslassen zum Fliegen.</span>
+          </h2>
+          <ol class="steps">
+            <li><b>1</b>
+              <span data-lang="en">Your pogo bounces on its own. <strong>Hold</strong> to tilt him forward – on touch, hold the left side to tilt back.</span>
+              <span data-lang="de">Dein Pogo springt von allein. <strong>Halte</strong> gedrückt, um ihn nach vorne zu kippen – auf dem Handy kippt die linke Seite zurück.</span>
+            </li>
+            <li><b>2</b>
+              <span data-lang="en">The angle of the stick decides where the next bounce sends you.</span>
+              <span data-lang="de">Der Winkel des Sticks entscheidet, wohin dich der nächste Sprung schleudert.</span>
+            </li>
+            <li><b>3</b>
+              <span data-lang="en">A <strong>short tap right before landing</strong> gives a Perfect Tap boost – chain them for combos.</span>
+              <span data-lang="de">Ein <strong>kurzer Tipp direkt vor der Landung</strong> gibt einen Perfect-Tap-Boost – reih sie zu Combos.</span>
+            </li>
+            <li><b>4</b>
+              <span data-lang="en">Don't land on your head. Seriously.</span>
+              <span data-lang="de">Lande nicht auf dem Kopf. Wirklich nicht.</span>
+            </li>
+          </ol>
+          <p class="play-note">
+            <span data-lang="en">Same bounce strength, gravity and spin speed as the game.</span>
+            <span data-lang="de">Gleiche Sprungkraft, Schwerkraft und Drehgeschwindigkeit wie im Spiel.</span>
+          </p>
+        </div>
+
+        <div class="play-device reveal">
+          <div class="device">
+            <canvas id="playground" tabindex="0" aria-label="Playable mini level. Hold the mouse button, a key or your finger to tilt the pogo."></canvas>
+            <div class="pg-hud" aria-live="polite">
+              <span class="pg-time" id="pg-time">0.00</span>
+              <span class="pg-combo" id="pg-combo"></span>
+              <span class="pg-best" id="pg-best"></span>
+            </div>
+            <div class="pg-overlay" id="pg-overlay">
+              <p class="pg-title"><span data-lang="en">First Hop</span><span data-lang="de">Erster Hüpfer</span></p>
+              <p class="pg-sub"><span data-lang="en">Reach the flag. Hold to tilt.</span><span data-lang="de">Erreiche die Flagge. Halten zum Kippen.</span></p>
+              <button class="btn" id="pg-start" type="button"><span data-lang="en">Start</span><span data-lang="de">Los</span></button>
+            </div>
+          </div>
+          <p class="device-caption">
+            <span data-lang="en">Left mouse / space = forward · right mouse / <kbd>←</kbd> = back · <kbd>R</kbd> restarts</span>
+            <span data-lang="de">Linke Maus / Leertaste = vor · rechte Maus / <kbd>←</kbd> = zurück · <kbd>R</kbd> Neustart</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOUR WORLDS ================= -->
+    <section class="worlds" id="worlds" aria-labelledby="worlds-title">
+      <div class="worlds-stage" id="worlds-stage">
+        <div class="worlds-bg" aria-hidden="true">
+          <img src="src/assets/game/worlds/bg1.webp" alt="" class="is-on" data-w="1">
+          <img src="src/assets/game/worlds/bg2.webp" alt="" data-w="2" loading="lazy">
+          <img src="src/assets/game/worlds/bg3.webp" alt="" data-w="3" loading="lazy">
+          <img src="src/assets/game/worlds/bg4.webp" alt="" data-w="4" loading="lazy">
+        </div>
+        <div class="wrap worlds-inner">
+          <div class="worlds-head">
+            <span class="eyebrow"><span data-lang="en">Campaign</span><span data-lang="de">Kampagne</span></span>
+            <h2 id="worlds-title"><span data-lang="en">Four worlds.<br>53 levels.<br>4 bosses.</span><span data-lang="de">Vier Welten.<br>53 Level.<br>4 Bosse.</span></h2>
+          </div>
+          <div class="world-stage">
+            <img class="world-planet" id="world-planet" src="src/assets/game/worlds/deco_planet1.webp" alt="" width="760" height="650">
+            <div class="world-card board" id="world-card" aria-live="polite"></div>
+          </div>
+          <div class="world-nav">
+            <button type="button" class="world-arrow" data-dir="-1" aria-label="Previous world"><span aria-hidden="true">‹</span></button>
+            <ol class="world-dots" aria-label="Worlds">
+              <li><button type="button" data-goto="1"><b>1</b><span class="wd-name"><span data-lang="en">Sunny forest</span><span data-lang="de">Sonniger Wald</span></span><i class="wd-bar"></i></button></li>
+              <li><button type="button" data-goto="2"><b>2</b><span class="wd-name"><span data-lang="en">Moonlit woods</span><span data-lang="de">Mondwald</span></span><i class="wd-bar"></i></button></li>
+              <li><button type="button" data-goto="3"><b>3</b><span class="wd-name"><span data-lang="en">Twilight ruins</span><span data-lang="de">Zwielicht-Ruinen</span></span><i class="wd-bar"></i></button></li>
+              <li><button type="button" data-goto="4"><b>4</b><span class="wd-name"><span data-lang="en">Inferno</span><span data-lang="de">Inferno</span></span><i class="wd-bar"></i></button></li>
+            </ol>
+            <button type="button" class="world-arrow" data-dir="1" aria-label="Next world"><span aria-hidden="true">›</span></button>
+          </div>
+          <p class="world-swipe" aria-hidden="true"><span data-lang="en">Swipe or tap to switch worlds</span><span data-lang="de">Wischen oder tippen, um die Welt zu wechseln</span></p>
+        </div>
+        <div class="level-strip" id="level-strip" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================= MODES ================= -->
+    <section class="section modes" id="modes" aria-labelledby="modes-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span data-lang="en">Already in the game</span><span data-lang="de">Schon im Spiel</span></span>
+          <h2 id="modes-title"><span data-lang="en">One stick. Six ways to play.</span><span data-lang="de">Ein Stick. Sechs Arten zu spielen.</span></h2>
+          <p><span data-lang="en">Everything below is playable today – no roadmap promises.</span><span data-lang="de">Alles hier ist heute schon spielbar – keine Versprechen für irgendwann.</span></p>
+        </div>
+
+        <div class="mode-grid">
+          <article class="mode board reveal" style="--accent: var(--w1)">
+            <div class="mode-art" id="campaign-art" aria-hidden="true"><img src="src/assets/game/levels/LevelEasy_2a.webp" alt="" loading="lazy"></div>
+            <div class="mode-icon" aria-hidden="true"><img src="src/assets/game/ui/ic_trophy.webp" alt=""></div>
+            <h3><span data-lang="en">Campaign</span><span data-lang="de">Kampagne</span></h3>
+            <p><span data-lang="en">53 handmade levels across four worlds, each guarded by a boss. Play <b>Normal</b> with 9 hearts or <b>Hardcore</b> with 3.</span>
+               <span data-lang="de">53 handgebaute Level in vier Welten, jede mit einem Boss. Spiel <b>Normal</b> mit 9 Herzen oder <b>Hardcore</b> mit 3.</span></p>
+            <ul class="tags"><li>4 <span data-lang="en">worlds</span><span data-lang="de">Welten</span></li><li><span data-lang="en">Ghost runs</span><span data-lang="de">Geister-Läufe</span></li><li><span data-lang="en">Endless</span><span data-lang="de">Endlos</span></li></ul>
+          </article>
+
+          <article class="mode board reveal" style="--accent: #d7a13a">
+            <div class="mode-art" id="race-art" aria-hidden="true"><img src="src/assets/game/levels/LevelNormal_4.webp" alt="" loading="lazy"></div>
+            <div class="mode-icon mode-icon--flag" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="#fff" d="M5 2.8a1 1 0 0 1 1 1V4h11.4a.8.8 0 0 1 .6 1.3L15.6 8l2.4 2.7a.8.8 0 0 1-.6 1.3H6v8.2a1 1 0 1 1-2 0V3.8a1 1 0 0 1 1-1Z"/></svg>
+            </div>
+            <h3>Race</h3>
+            <p><span data-lang="en">Grand Prix cups of three tracks, or a quick race against up to 7 AI pogos that learned every jump. Race your own maps, too.</span>
+               <span data-lang="de">Grand-Prix-Cups mit drei Strecken oder ein schnelles Rennen gegen bis zu 7 KI-Pogos, die jeden Sprung gelernt haben. Auch auf deinen eigenen Maps.</span></p>
+            <ul class="tags"><li>Grand Prix</li><li><span data-lang="en">AI rivals</span><span data-lang="de">KI-Gegner</span></li><li><span data-lang="en">Own maps</span><span data-lang="de">Eigene Maps</span></li></ul>
+          </article>
+
+          <article class="mode board reveal" style="--accent: var(--red-light)">
+            <div class="mode-art mode-art--fight" id="fight-art" aria-hidden="true"></div>
+            <div class="mode-icon" aria-hidden="true"><img src="src/assets/game/ui/ic_fight.webp" alt=""></div>
+            <h3>Fight</h3>
+            <p><span data-lang="en">Up to <b>4 players on one device</b> or with controllers. 31 arenas, bots with their own personalities, last pogo standing wins.</span>
+               <span data-lang="de">Bis zu <b>4 Spieler an einem Gerät</b> oder mit Controllern. 31 Arenen, Bots mit eigener Persönlichkeit – wer zuletzt steht, gewinnt.</span></p>
+            <ul class="tags"><li><span data-lang="en">4-player couch</span><span data-lang="de">4 Spieler lokal</span></li><li>31 <span data-lang="en">arenas</span><span data-lang="de">Arenen</span></li><li>Bots</li></ul>
+          </article>
+
+          <article class="mode board reveal" style="--accent: var(--w2)">
+            <div class="mode-art" id="online-art" aria-hidden="true"><img src="src/assets/game/shots/worldmap.webp" alt="" loading="lazy"></div>
+            <div class="mode-icon mode-icon--globe" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.6C8.9 5.5 8.4 6.7 8.1 8ZM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.2 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6Zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z"/></svg>
+            </div>
+            <h3>Online</h3>
+            <p><span data-lang="en">Flip the online switch, open a lobby and invite friends with your friend code. Explore the world map together and fight online.</span>
+               <span data-lang="de">Online-Schalter an, Lobby öffnen und Freunde per Freundes-Code einladen. Erkundet die Weltkarte zusammen und kämpft online.</span></p>
+            <ul class="tags"><li>Lobbys</li><li><span data-lang="en">Friends</span><span data-lang="de">Freunde</span></li><li><span data-lang="en">Cloud save</span><span data-lang="de">Cloud-Spielstand</span></li></ul>
+          </article>
+
+          <article class="mode board reveal" style="--accent: #e0b24a">
+            <div class="mode-art mode-art--editor" id="editor-art" aria-hidden="true"></div>
+            <div class="mode-icon" aria-hidden="true"><img src="src/assets/game/ui/ic_editor.webp" alt=""></div>
+            <h3><span data-lang="en">Map Editor</span><span data-lang="de">Map-Editor</span></h3>
+            <p><span data-lang="en">Build levels with the real game pieces: 36 deco sets, moving blocks, physics groups and music spots. Publish them and play the community's maps.</span>
+               <span data-lang="de">Bau Level mit den echten Spielteilen: 36 Deko-Sets, bewegliche Blöcke, Physik-Gruppen und Klang-Spots. Veröffentliche sie und spiel die Maps der Community.</span></p>
+            <ul class="tags"><li>36 Sets</li><li>Community</li><li>Likes</li></ul>
+          </article>
+
+          <article class="mode board reveal" style="--accent: var(--w3)">
+            <div class="mode-art" id="endless-art" aria-hidden="true"><img src="src/assets/game/levels/Endless_Hard.webp" alt="" loading="lazy"></div>
+            <div class="mode-icon mode-icon--inf" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" d="M12 12c-2-2.6-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.4 5.5-4Zm0 0c2 2.6 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.4-5.5 4Z"/></svg>
+            </div>
+            <h3><span data-lang="en">Endless &amp; Quests</span><span data-lang="de">Endlos &amp; Quests</span></h3>
+            <p><span data-lang="en">Endless runs in three difficulties, daily and weekly quests, a daily wheel of fortune, achievements and an XP road full of rewards.</span>
+               <span data-lang="de">Endlos-Läufe in drei Schwierigkeiten, tägliche und wöchentliche Quests, ein tägliches Glücksrad, Erfolge und eine XP-Straße voller Belohnungen.</span></p>
+            <ul class="tags"><li>Daily</li><li>Weekly</li><li>XP</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HATS ================= -->
+    <section class="section hats" id="hats" aria-labelledby="hats-title">
+      <div class="wrap hats-grid">
+        <div class="hats-copy reveal">
+          <span class="eyebrow"><span data-lang="en">Hat machine</span><span data-lang="de">Hut-Automat</span></span>
+          <h2 id="hats-title"><span data-lang="en">190 hats.<br>Pull the lever.</span><span data-lang="de">190 Hüte.<br>Zieh den Hebel.</span></h2>
+          <p><span data-lang="en">Common, rare, epic, legendary – the machine rolls the rarity first, then the hat. Legendary hats come with their own particle effects. Add 40+ pogo sticks, some of which play music while you bounce.</span>
+             <span data-lang="de">Gewöhnlich, selten, episch, legendär – der Automat würfelt erst die Seltenheit, dann den Hut. Legendäre Hüte haben eigene Partikel-Effekte. Dazu über 40 Pogo-Sticks, manche spielen beim Springen Musik.</span></p>
+          <ul class="rarity-legend">
+            <li style="--c: var(--r-common)"><span data-lang="en">Common</span><span data-lang="de">Gewöhnlich</span> <b id="rc-0"></b></li>
+            <li style="--c: var(--r-rare)"><span data-lang="en">Rare</span><span data-lang="de">Selten</span> <b id="rc-1"></b></li>
+            <li style="--c: var(--r-epic)"><span data-lang="en">Epic</span><span data-lang="de">Episch</span> <b id="rc-2"></b></li>
+            <li style="--c: var(--r-legendary)"><span data-lang="en">Legendary</span><span data-lang="de">Legendär</span> <b id="rc-3"></b></li>
+          </ul>
+        </div>
+
+        <div class="machine reveal" id="machine">
+          <div class="machine-body">
+            <div class="machine-top"><span>HAT-O-MAT</span></div>
+            <div class="machine-window">
+              <div class="machine-reel" id="machine-reel"></div>
+              <div class="machine-glow" id="machine-glow"></div>
+            </div>
+            <div class="machine-label" id="machine-label"><span data-lang="en">Pull the lever!</span><span data-lang="de">Zieh den Hebel!</span></div>
+            <button class="btn machine-go" id="machine-go" type="button"><span data-lang="en">Spin</span><span data-lang="de">Drehen</span></button>
+          </div>
+          <button class="machine-lever" id="machine-lever" type="button" aria-label="Pull the lever"><span></span></button>
+        </div>
+      </div>
+
+      <div class="hat-wall" id="hat-wall" aria-hidden="true"></div>
+    </section>
+
+    <!-- ================= SKABOOS ================= -->
+    <section class="skaboos" aria-labelledby="skaboo-title">
+      <div class="wrap skaboo-copy reveal">
+        <span class="eyebrow"><span data-lang="en">Meet the locals</span><span data-lang="de">Die Bewohner</span></span>
+        <h2 id="skaboo-title"><span data-lang="en">Squash a Skaboo.<br>Fill the album.</span><span data-lang="de">Spring einen Skaboo kaputt.<br>Füll das Album.</span></h2>
+        <p><span data-lang="en">Sticky ones, exploding ones, sleepy ones – and a tiny ruby Skaboo that drops a crystal once every 20 minutes of play.</span>
+           <span data-lang="de">Klebrige, explodierende, verschlafene – und ein winziger Rubin-Skaboo, der alle 20 Minuten Spielzeit einen Kristall fallen lässt.</span></p>
+      </div>
+      <div class="skaboo-parade" id="skaboo-parade" aria-hidden="true"></div>
+      <div class="skaboo-ground" aria-hidden="true"></div>
+    </section>
+
+    <!-- ================= LEADERBOARDS TEASER ================= -->
+    <section class="section lb-teaser" id="leaderboards" aria-labelledby="lb-title">
+      <div class="wrap lb-grid">
+        <div class="lb-copy reveal">
+          <span class="eyebrow"><span data-lang="en">Live from the game</span><span data-lang="de">Live aus dem Spiel</span></span>
+          <h2 id="lb-title"><span data-lang="en">Who's the fastest pogo on the planet?</span><span data-lang="de">Wer ist der schnellste Pogo des Planeten?</span></h2>
+          <p><span data-lang="en">Every level has a global leaderboard. Look up any player and see their best times, ranks and hat.</span>
+             <span data-lang="de">Jedes Level hat eine weltweite Rangliste. Such jeden Spieler und sieh seine Bestzeiten, Plätze und seinen Hut.</span></p>
+          <form class="lb-search" action="src/pages/leaderboards.html" method="get" role="search">
+            <label class="sr-only" for="lb-q">Player name</label>
+            <input id="lb-q" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="24" data-en="Search a player…" data-de="Spieler suchen…" placeholder="Search a player…">
+            <button class="btn btn--red" type="submit" aria-label="Search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 0 1 6 12l4.3 4.3a1 1 0 0 1-1.4 1.4L15 16.5A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+            </button>
+          </form>
+          <a class="btn btn--ink" href="src/pages/leaderboards.html"><span data-lang="en">All leaderboards</span><span data-lang="de">Alle Ranglisten</span></a>
+        </div>
+        <div class="podium-card paper reveal" id="podium-card">
+          <div class="podium-head">
+            <img class="podium-level" id="podium-level" alt="" src="src/assets/game/levels/LevelEasy_1.webp">
+            <div><small id="podium-world"></small><strong id="podium-name">…</strong></div>
+          </div>
+          <ol class="podium-list" id="podium-list"><li class="loading">…</li></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONSOLES ================= -->
+    <section class="section consoles" id="consoles" aria-labelledby="consoles-title">
+      <div class="wrap consoles-grid">
+        <div class="consoles-copy reveal">
+          <span class="eyebrow"><span data-lang="en">Next stop</span><span data-lang="de">Nächster Halt</span></span>
+          <h2 id="consoles-title"><span data-lang="en">Coming to consoles.</span><span data-lang="de">Bald auf Konsolen.</span></h2>
+          <p><span data-lang="en">Controller support and 4-player couch fights are already built in. Next up: bringing POGO PLANET to the big screen on every console we can.</span>
+             <span data-lang="de">Controller-Steuerung und 4-Spieler-Fights auf der Couch sind schon eingebaut. Als Nächstes: POGO PLANET auf den großen Bildschirm – auf jede Konsole, die wir schaffen.</span></p>
+          <p class="consoles-note"><span data-lang="en">No release dates yet – follow the news.</span><span data-lang="de">Noch keine Termine – folge den News.</span></p>
+        </div>
+        <ul class="console-row reveal">
+          <li><img src="src/assets/game/ui/console_ps.webp" alt="PlayStation" loading="lazy"><span>PlayStation</span></li>
+          <li><img src="src/assets/game/ui/console_xbox.webp" alt="Xbox" loading="lazy"><span>Xbox</span></li>
+          <li><img src="src/assets/game/ui/console_switch.webp" alt="Nintendo Switch" loading="lazy"><span>Nintendo Switch</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= NEWS ================= -->
+    <section class="section news-teaser" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Devlog</span>
+          <h2 id="news-title"><span data-lang="en">Fresh from the workshop</span><span data-lang="de">Frisch aus der Werkstatt</span></h2>
+        </div>
+        <div class="news-cards" id="news-cards"></div>
+        <p class="news-more"><a class="btn btn--cream btn--sm" href="src/pages/news.html"><span data-lang="en">All news</span><span data-lang="de">Alle News</span></a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-skaboos" aria-hidden="true">
+      <img src="src/assets/game/skaboo/RedSkabooSmall.webp" alt="">
+      <img src="src/assets/game/skaboo/BluSkabooSmall.webp" alt="">
+      <img src="src/assets/game/skaboo/TurSkabooSmall.webp" alt="">
+    </div>
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <img class="logo" src="src/assets/game/ui/logo.webp" alt="POGO PLANET" loading="lazy">
+          <p><span data-lang="en">A one-button pogo platformer, handmade in Cologne.</span><span data-lang="de">Ein Ein-Knopf-Pogo-Plattformer, handgemacht in Köln.</span></p>
+        </div>
+        <div>
+          <h4><span data-lang="en">Game</span><span data-lang="de">Spiel</span></h4>
+          <ul>
+            <li><a href="https://play.google.com/store/apps/details?id=com.jonathanzibler.pogoplanet" target="_blank" rel="noopener">Google Play</a></li>
+            <li><a href="https://apps.apple.com/app/pogo-planet/id6802102417" target="_blank" rel="noopener">App Store</a></li>
+            <li><a href="#play"><span data-lang="en">Play in browser</span><span data-lang="de">Im Browser spielen</span></a></li>
+            <li><a href="src/pages/leaderboards.html"><span data-lang="en">Leaderboards</span><span data-lang="de">Ranglisten</span></a></li>
+            <li><a href="src/pages/news.html">News</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span data-lang="en">Legal</span><span data-lang="de">Rechtliches</span></h4>
+          <ul>
+            <li><a href="src/pages/legal.html#imprint"><span data-lang="en">Legal notice</span><span data-lang="de">Impressum</span></a></li>
+            <li><a href="src/pages/legal.html#privacy"><span data-lang="en">Privacy policy</span><span data-lang="de">Datenschutz</span></a></li>
+            <li><a href="src/pages/delete-account.html"><span data-lang="en">Delete account</span><span data-lang="de">Konto löschen</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span data-lang="en">Contact</span><span data-lang="de">Kontakt</span></h4>
+          <ul>
+            <li><a href="mailto:joni.zibl@gmail.com">joni.zibl@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fine">
+        <span>© <span data-year></span> POGO PLANET · Jonathan Zibler</span>
+        <span><span data-lang="en">No cookies. No trackers on this site.</span><span data-lang="de">Keine Cookies. Keine Tracker auf dieser Seite.</span></span>
+      </div>
+    </div>
+  </footer>
 </body>
-
 </html>
