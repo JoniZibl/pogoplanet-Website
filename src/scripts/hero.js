@@ -105,7 +105,7 @@
     const pr = planet.getBoundingClientRect();
     groundY = pr.top - r.top + pr.height * 0.035;
     cx = W / 2;
-    const target = Math.max(120, Math.min(215, H * 0.22));
+    const target = W <= 560 ? Math.max(120, Math.min(165, W * 0.42)) : Math.max(120, Math.min(215, H * 0.22));
     scale = target / Pogo.HEIGHT;
   }
   resize();
