@@ -48,7 +48,7 @@
 .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 .hero-consoles { margin: clamp(14px, 2.2vh, 22px) 0 0; }
 
-.kiosk { position: absolute; bottom: 34px; z-index: 2; height: clamp(220px, 36vh, 360px); transition: transform .3s cubic-bezier(.2, 1.5, .4, 1); }
+.kiosk { --kh: clamp(220px, 36vh, 360px); position: absolute; bottom: 34px; z-index: 2; height: var(--kh); transition: transform .3s cubic-bezier(.2, 1.5, .4, 1); }
 .kiosk img { height: 100%; width: auto; filter: drop-shadow(0 10px 18px rgba(16, 33, 49, .25)); }
 .kiosk:hover { transform: translateY(-8px) rotate(-1deg); }
 .kiosk--left { left: clamp(10px, 4vw, 70px); }
@@ -56,15 +56,17 @@
 /* shop kiosk: the game's shop stand, filled with real items + GO */
 .kiosk-shop { aspect-ratio: 362 / 542; }
 .kiosk-shop > img:first-child { position: absolute; inset: 0; }
-.ks-item { position: absolute; top: 50.6%; height: 12.6%; width: 18.6%; display: grid; place-items: center; }
-.ks-item img { max-width: 92%; max-height: 92%; width: auto; height: auto; filter: none; }
+.ks-item { position: absolute; top: 50.6%; height: 12.6%; width: 18.6%; }
+/* absolute + inset/margin auto: the % limits resolve against the card, so nothing hangs out */
+.kiosk .ks-item img { position: absolute; inset: 0; margin: auto; max-width: 92%; max-height: 92%; width: auto; height: auto; filter: none; }
 .ks-item.i1 { left: 18%; } .ks-item.i2 { left: 40.8%; } .ks-item.i3 { left: 63.6%; }
-.ks-item.i2 img { transform: rotate(-12deg); max-height: 120%; }
-.ks-tag { position: absolute; top: 65.4%; height: 3.9%; width: 16.4%; display: flex; align-items: center; justify-content: center; gap: 3px;
-  font-family: var(--font-display); font-size: clamp(7px, 1.05vh, 10px); color: var(--ink); letter-spacing: .02em; }
+.kiosk .ks-item.i2 img { transform: rotate(-12deg); max-height: 104%; }
+.ks-tag { position: absolute; top: 65.4%; height: 3.9%; width: 16.4%; display: flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap;
+  font-family: var(--font-display); font-size: calc(var(--kh) * .03); color: var(--ink); letter-spacing: .02em; }
+.ks-tag.t1 { font-size: calc(var(--kh) * .021); letter-spacing: 0; }
 .ks-tag.t1 { left: 19%; } .ks-tag.t2 { left: 41.8%; } .ks-tag.t3 { left: 64.6%; }
 .ks-tag i { width: 1.1em; height: 1.1em; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffe07a, #f2b631 60%, #c98a12); }
-.ks-go { position: absolute; left: 27%; width: 46%; height: auto !important; top: 81%; filter: drop-shadow(0 4px 0 rgba(0,0,0,.25)) !important; }
+.kiosk .ks-go { position: absolute; left: 27%; width: 46%; height: auto; top: 81%; filter: drop-shadow(0 4px 0 rgba(0,0,0,.25)) !important; }
 
 .hero-planet {
   position: absolute; z-index: 1; left: 50%;
@@ -78,21 +80,23 @@
 .hero-stage { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; touch-action: manipulation; }
 .hero-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 36px; z-index: 2; background: var(--edge); box-shadow: 0 -6px 0 #1b2b35; }
 .hero-hint {
-  position: absolute; z-index: 5; left: calc(50% + 70px); bottom: calc(34px + clamp(420px, 56vw, 820px) * .2 + 120px);
-  font-family: var(--font-display); font-size: 14px; color: var(--ink); opacity: .75; transform: rotate(-6deg);
-  display: flex; align-items: flex-start; gap: 4px; pointer-events: none; transition: opacity .6s;
+  /* placed by hero.js next to the pogo; the arrow's tip points at his body */
+  position: absolute; z-index: 5; left: 0; top: 0; visibility: hidden; white-space: nowrap;
+  font-family: var(--font-display); font-size: 14px; color: var(--ink); opacity: .75; transform: rotate(-6deg); transform-origin: 0 100%;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0; pointer-events: none; transition: opacity .6s;
 }
-.hero-hint svg { width: 34px; height: 34px; transform: scaleX(-1) rotate(70deg); margin-top: 10px; }
+.hero-hint.is-placed { visibility: visible; }
+.hero-hint span { margin-left: 14px; }
+.hero-hint svg { width: 34px; height: 34px; transform: scaleX(-1); }
 .hero-hint.is-gone { opacity: 0; }
 
 @media (max-width: 900px) {
   .kiosk { display: none; }
-  .hero-hint { left: calc(50% + 50px); }
 }
 @media (max-width: 560px) {
   .hero-cta .btn { min-height: 52px; font-size: 15px; padding: 0 18px 4px; }
   .hero-planet { width: 150vw; bottom: calc(34px - 150vw * .86); }
-  .hero-hint { bottom: calc(34px + 150vw * .14 + 110px); left: calc(50% + 44px); white-space: nowrap; font-size: 12px; }
+  .hero-hint { font-size: 12px; }
   /* the buttons stack here: let the hero grow with them and keep room for the hopping pogo below */
   .hero { height: auto; min-height: var(--H); }
   .hero-copy { padding-bottom: 340px; }

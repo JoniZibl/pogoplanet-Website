@@ -107,6 +107,21 @@
     cx = W / 2;
     const target = W <= 560 ? Math.max(120, Math.min(165, W * 0.42)) : Math.max(120, Math.min(215, H * 0.22));
     scale = target / Pogo.HEIGHT;
+    placeHint(target);
+  }
+  // "tap him": the arrow tip (bottom-left of the hint) lands on his chest, right of the body,
+  // at the height he is on average while hopping
+  function placeHint(target) {
+    if (!hint) return;
+    const hop = Pogo.HOP_H / Pogo.HEIGHT * target;
+    const ax = cx + target * 0.17, ay = groundY - target * 0.6 - hop * 0.35;
+    hint.style.left = Math.round(ax - 4) + "px";
+    let top = ay - hint.offsetHeight + 3;
+    // short windows: stay below the buttons/console badge, the arrow then points lower at him
+    const copy = hero.querySelector(".hero-consoles") || hero.querySelector(".hero-cta");
+    if (copy) top = Math.max(top, copy.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 10);
+    hint.style.top = Math.round(top) + "px";
+    hint.classList.add("is-placed");
   }
   resize();
   window.addEventListener("resize", resize);
